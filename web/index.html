@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cachepilot Console</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><strong>Cachepilot</strong><span>Edge cache operations</span></div>
+    <div class="health"><i id="health-dot"></i><span id="health-text">Connecting</span></div>
+  </header>
+  <main>
+    <section class="summary" aria-label="Cache summary">
+      <div><span>Hit rate</span><strong id="hit-rate">-</strong></div>
+      <div><span>Objects</span><strong id="object-count">-</strong></div>
+      <div><span>Used</span><strong id="used-bytes">-</strong></div>
+      <div><span>Evictions</span><strong id="evictions">-</strong></div>
+      <div><span>Origin circuit</span><strong id="circuit">-</strong></div>
+    </section>
+    <nav class="tabs" aria-label="Cache views">
+      <button type="button" class="tab active" data-view="objects">Objects</button>
+      <button type="button" class="tab" data-view="policies">Policies</button>
+      <button type="button" class="tab" data-view="activity">Activity</button>
+      <button type="button" id="refresh" class="refresh">Refresh</button>
+    </nav>
+    <section id="objects-view" class="view active">
+      <div class="section-head"><div><h1>Cached objects</h1><p>Stored responses ordered by most recent access</p></div><span id="object-label">0 objects</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Key</th><th>Policy</th><th>State</th><th>Size</th><th>Hits</th><th>Expires</th><th>Tags</th></tr></thead><tbody id="object-rows"></tbody></table></div>
+    </section>
+    <section id="policies-view" class="view">
+      <div class="section-head"><div><h1>Route policies</h1><p>Longest-prefix cache behavior</p></div><span id="policy-label">0 policies</span></div>
+      <div id="policy-list" class="policy-list"></div>
+    </section>
+    <section id="activity-view" class="view">
+      <div class="section-head"><div><h1>Recent activity</h1><p>Cache decisions and invalidation events</p></div></div>
+      <div id="log-list" class="log-list"></div>
+    </section>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
