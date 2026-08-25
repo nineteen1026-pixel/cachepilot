@@ -1,0 +1,4 @@
+.DS_Store
+cachepilot
+coverage.out
+*.snapshot.json
